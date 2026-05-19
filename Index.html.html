@@ -1,0 +1,1628 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1280">
+<title>Nusantara Beauty — Keajaiban Alam Indonesia</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Josefin+Sans:wght@100;300;400;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --forest:  #0f2318;
+  --canopy:  #1a3a28;
+  --moss:    #2c5c3e;
+  --fern:    #3d7a54;
+  --sage:    #6aaa80;
+  --mist:    #a8c9b0;
+  --cream:   #f2ece0;
+  --linen:   #e8dfc8;
+  --parch:   #d4c9a8;
+  --gold:    #b8862a;
+  --amber:   #d4a040;
+  --sun:     #e8b84b;
+  --coral:   #c4623a;
+  --ink:     #0a1a0f;
+  --white:   #faf8f2;
+}
+
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'EB Garamond', serif;
+  background: var(--white);
+  color: var(--ink);
+  cursor: none;
+  overflow-x: hidden;
+}
+
+/* ─── CUSTOM CURSOR ─── */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--amber);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.15s ease;
+  mix-blend-mode: multiply;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1px solid var(--amber);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  opacity: 0.6;
+}
+
+/* ─── NAV ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 60px;
+  background: linear-gradient(180deg, rgba(10,26,15,0.95) 0%, transparent 100%);
+  backdrop-filter: blur(2px);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 24px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 1px;
+}
+.nav-logo span { color: var(--amber); font-style: italic; }
+
+.nav-links {
+  display: flex;
+  gap: 36px;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(242,236,224,0.7);
+  text-decoration: none;
+  transition: color 0.3s;
+  position: relative;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0; right: 0;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+.nav-links a:hover { color: var(--cream); }
+.nav-links a:hover::after { transform: scaleX(1); }
+
+.nav-cta {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--forest);
+  background: var(--amber);
+  padding: 10px 24px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+}
+.nav-cta:hover { background: var(--sun); transform: translateY(-1px); }
+
+/* ─── HERO ─── */
+.hero {
+  height: 100vh;
+  min-height: 800px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+}
+
+.hero-left {
+  background: var(--forest);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 80px 70px;
+  z-index: 2;
+  overflow: hidden;
+}
+
+.hero-left::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 100% 70% at 0% 100%, rgba(44,92,62,0.6) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 60% at 100% 0%, rgba(184,134,42,0.08) 0%, transparent 50%);
+}
+
+/* SVG leaf pattern */
+.hero-pattern {
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--amber);
+  margin-bottom: 24px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  animation: fadeUp 1s ease 0.2s both;
+}
+.hero-eyebrow::before {
+  content: '';
+  width: 36px; height: 1px;
+  background: var(--amber);
+}
+
+.hero h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 92px;
+  font-weight: 300;
+  color: var(--cream);
+  line-height: 0.88;
+  letter-spacing: -2px;
+  position: relative;
+  animation: fadeUp 1s ease 0.4s both;
+}
+
+.hero h1 .italic { font-style: italic; color: var(--amber); font-weight: 300; }
+.hero h1 .bold { font-weight: 700; display: block; }
+
+.hero-sub {
+  font-size: 18px;
+  color: rgba(242,236,224,0.6);
+  line-height: 1.7;
+  max-width: 400px;
+  margin-top: 28px;
+  font-style: italic;
+  position: relative;
+  animation: fadeUp 1s ease 0.6s both;
+}
+
+.hero-stats-row {
+  display: flex;
+  gap: 0;
+  margin-top: 52px;
+  border-top: 1px solid rgba(255,255,255,0.08);
+  padding-top: 36px;
+  position: relative;
+  animation: fadeUp 1s ease 0.8s both;
+}
+
+.h-stat {
+  flex: 1;
+  padding-right: 32px;
+  border-right: 1px solid rgba(255,255,255,0.08);
+  margin-right: 32px;
+}
+.h-stat:last-child { border-right: none; margin-right: 0; padding-right: 0; }
+
+.h-stat-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 38px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+}
+.h-stat-l {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(242,236,224,0.4);
+  margin-top: 6px;
+}
+
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Layered nature illustration via CSS */
+.nature-canvas {
+  width: 100%; height: 100%;
+  position: relative;
+  background: linear-gradient(160deg, #1a5c35 0%, #0d3320 30%, #061a0e 100%);
+}
+
+.nature-canvas .sky-grad {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    #0a2e1a 0%,
+    #1a5c35 35%,
+    #2d8a50 60%,
+    #1a5c35 80%,
+    #0f3520 100%);
+}
+
+/* Animated circles simulating sun/moon */
+.nature-canvas .sun {
+  position: absolute;
+  top: 12%; right: 18%;
+  width: 120px; height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(232,184,75,0.9) 0%, rgba(212,160,64,0.4) 50%, transparent 70%);
+  animation: glow 4s ease-in-out infinite;
+}
+
+@keyframes glow {
+  0%, 100% { box-shadow: 0 0 40px 20px rgba(232,184,75,0.15); }
+  50% { box-shadow: 0 0 80px 40px rgba(232,184,75,0.25); }
+}
+
+/* Mountains using clip-path */
+.mtn-1 {
+  position: absolute;
+  bottom: 0; left: -10%; right: -10%;
+  height: 65%;
+  background: linear-gradient(180deg, #0d3320 0%, #061a0e 100%);
+  clip-path: polygon(0% 100%, 5% 60%, 12% 75%, 22% 30%, 35% 70%, 45% 15%, 55% 55%, 65% 25%, 75% 60%, 85% 35%, 92% 55%, 100% 40%, 100% 100%);
+}
+
+.mtn-2 {
+  position: absolute;
+  bottom: 0; left: -5%; right: -5%;
+  height: 45%;
+  background: linear-gradient(180deg, #122b1a 0%, #0a1f12 100%);
+  clip-path: polygon(0% 100%, 8% 55%, 18% 75%, 30% 20%, 42% 65%, 55% 10%, 68% 50%, 80% 30%, 92% 60%, 100% 45%, 100% 100%);
+}
+
+.mtn-3 {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 28%;
+  background: #061208;
+  clip-path: polygon(0% 100%, 0% 45%, 15% 65%, 30% 30%, 50% 60%, 70% 25%, 85% 55%, 100% 40%, 100% 100%);
+}
+
+/* Trees */
+.trees {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 35%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-around;
+  padding: 0 20px;
+}
+
+.tree {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.tree-crown {
+  background: #0a2010;
+  clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+}
+
+.tree-trunk {
+  background: #040d07;
+}
+
+/* Stars */
+.stars {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 50%;
+  overflow: hidden;
+}
+
+.star {
+  position: absolute;
+  background: white;
+  border-radius: 50%;
+  animation: twinkle var(--dur, 3s) ease-in-out infinite var(--delay, 0s);
+}
+
+@keyframes twinkle {
+  0%, 100% { opacity: var(--op1, 0.8); }
+  50% { opacity: var(--op2, 0.2); }
+}
+
+/* Fireflies */
+.firefly {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: rgba(232,184,75,0.8);
+  animation: float var(--fdur, 6s) ease-in-out infinite var(--fdelay, 0s);
+  box-shadow: 0 0 8px 3px rgba(232,184,75,0.4);
+}
+
+@keyframes float {
+  0%   { transform: translate(0, 0) scale(1); opacity: 0; }
+  20%  { opacity: 1; }
+  50%  { transform: translate(var(--fx, 30px), var(--fy, -40px)) scale(1.2); }
+  80%  { opacity: 0.5; }
+  100% { transform: translate(var(--fx2, -20px), var(--fy2, 20px)) scale(0.8); opacity: 0; }
+}
+
+.hero-overlay-text {
+  position: absolute;
+  bottom: 40px; right: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(255,255,255,0.3);
+  letter-spacing: 2px;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── TICKER ─── */
+.ticker {
+  background: var(--amber);
+  padding: 12px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 30s linear infinite;
+}
+.ticker-item {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--forest);
+  padding: 0 60px;
+  font-weight: 600;
+}
+.ticker-dot {
+  color: var(--forest);
+  opacity: 0.4;
+}
+@keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* ─── ABOUT STRIP ─── */
+.about-strip {
+  display: grid;
+  grid-template-columns: 520px 1fr;
+  min-height: 600px;
+  background: var(--cream);
+}
+
+.about-img {
+  position: relative;
+  overflow: hidden;
+  background: var(--canopy);
+}
+
+.about-img .img-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, #1a3a28 0%, #2c5c3e 50%, #0f2318 100%);
+}
+
+/* Decorative botanical illustration */
+.botanical {
+  position: absolute; inset: 0;
+  display: flex; align-items: center; justify-content: center;
+}
+
+.botanical svg { width: 70%; height: 70%; opacity: 0.12; }
+
+.about-img-label {
+  position: absolute;
+  bottom: 40px; left: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 13px;
+  color: rgba(242,236,224,0.5);
+  letter-spacing: 2px;
+  font-style: italic;
+}
+
+.about-img-num {
+  position: absolute;
+  top: 40px; right: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 120px;
+  font-weight: 700;
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+}
+
+.about-content {
+  padding: 80px 70px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.section-eyebrow {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: var(--fern);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 28px;
+}
+.section-eyebrow::before { content: ''; width: 36px; height: 1px; background: var(--fern); }
+
+.section-h2 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 58px;
+  font-weight: 300;
+  color: var(--forest);
+  line-height: 1.0;
+  margin-bottom: 28px;
+  letter-spacing: -1px;
+}
+.section-h2 em { font-style: italic; color: var(--gold); }
+
+.section-body {
+  font-size: 18px;
+  line-height: 1.8;
+  color: #4a5a4f;
+  max-width: 500px;
+  margin-bottom: 40px;
+}
+
+.fact-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.pill {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border: 1px solid;
+  transition: all 0.3s;
+}
+
+.pill-green { border-color: var(--fern); color: var(--fern); }
+.pill-green:hover { background: var(--fern); color: white; }
+.pill-gold  { border-color: var(--gold); color: var(--gold); }
+.pill-gold:hover  { background: var(--gold); color: white; }
+
+/* ─── SITE STRUCTURE SECTION ─── */
+.structure-section {
+  background: var(--forest);
+  padding: 120px 80px;
+}
+
+.structure-section .section-eyebrow { color: var(--sage); }
+.structure-section .section-eyebrow::before { background: var(--sage); }
+.structure-section .section-h2 { color: var(--cream); }
+
+.structure-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.structure-lead {
+  font-size: 18px;
+  color: rgba(242,236,224,0.55);
+  line-height: 1.8;
+  max-width: 500px;
+}
+
+.structure-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+.meta-badge {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--sage);
+  border: 1px solid rgba(106,170,128,0.3);
+  padding: 8px 20px;
+}
+
+.pages-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+}
+
+.page-card {
+  background: rgba(255,255,255,0.03);
+  padding: 36px 28px;
+  border: 1px solid rgba(106,170,128,0.1);
+  cursor: default;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.page-card::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--amber));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.page-card:hover {
+  background: rgba(255,255,255,0.07);
+  transform: translateY(-4px);
+}
+.page-card:hover::after { transform: scaleX(1); }
+
+.page-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 52px;
+  font-weight: 700;
+  color: rgba(184,134,42,0.15);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.page-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+
+.page-icon {
+  font-size: 24px;
+  margin-bottom: 12px;
+  display: block;
+}
+
+.page-desc {
+  font-size: 14px;
+  color: rgba(242,236,224,0.45);
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.page-subs {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.page-subs li {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--sage);
+  padding-left: 14px;
+  position: relative;
+  opacity: 0.7;
+}
+.page-subs li::before { content: '—'; position: absolute; left: 0; color: var(--amber); }
+
+/* ─── THEMES SECTION ─── */
+.themes-section {
+  background: var(--linen);
+  padding: 120px 80px;
+}
+
+.themes-header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: end;
+  margin-bottom: 60px;
+}
+
+.themes-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+.theme-card {
+  background: var(--white);
+  padding: 32px 26px;
+  border-bottom: 3px solid transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.theme-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 50px rgba(15,35,24,0.12);
+  border-bottom-color: var(--gold);
+}
+
+.theme-card.featured {
+  background: var(--forest);
+  border-bottom-color: var(--amber);
+}
+
+.theme-card.featured .theme-name { color: var(--cream); }
+.theme-card.featured .theme-price { color: var(--sage); }
+.theme-card.featured .theme-desc { color: rgba(242,236,224,0.6); }
+
+.feat-crown {
+  position: absolute;
+  top: -14px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--amber);
+  color: var(--forest);
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 2px;
+  font-weight: 600;
+  padding: 4px 14px;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.theme-rank {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 700;
+  color: rgba(184,134,42,0.15);
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+.theme-card.featured .theme-rank { color: rgba(212,160,64,0.2); }
+
+.theme-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--forest);
+  margin-bottom: 4px;
+}
+
+.theme-price {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--fern);
+  text-transform: uppercase;
+  margin-bottom: 14px;
+}
+
+.theme-desc {
+  font-size: 14px;
+  color: #6a7a6f;
+  line-height: 1.7;
+  margin-bottom: 18px;
+}
+
+.theme-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.t-tag {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 8px;
+  letter-spacing: 1.5px;
+  padding: 3px 9px;
+  border: 1px solid;
+  text-transform: uppercase;
+}
+
+.t-g { border-color: rgba(61,122,84,0.4); color: var(--fern); }
+.t-a { border-color: rgba(184,134,42,0.4); color: var(--gold); }
+.t-w { border-color: rgba(106,170,128,0.3); color: var(--sage); }
+.theme-card.featured .t-g { border-color: rgba(106,170,128,0.4); color: var(--sage); }
+.theme-card.featured .t-a { border-color: rgba(212,160,64,0.4); color: var(--amber); }
+.theme-card.featured .t-w { border-color: rgba(106,170,128,0.3); color: var(--mist); }
+
+/* ─── CONTENT IDEAS ─── */
+.content-section {
+  background: var(--ink);
+  padding: 120px 80px;
+}
+
+.content-section .section-eyebrow { color: var(--sage); }
+.content-section .section-eyebrow::before { background: var(--sage); }
+.content-section .section-h2 { color: var(--cream); }
+
+.content-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  align-items: end;
+  margin-bottom: 80px;
+}
+
+.content-lead {
+  font-size: 18px;
+  color: rgba(242,236,224,0.5);
+  line-height: 1.8;
+}
+
+.articles-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px;
+}
+
+.art-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(106,170,128,0.08);
+  padding: 36px 40px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  gap: 24px;
+  align-items: start;
+  transition: all 0.3s ease;
+  cursor: default;
+}
+
+.art-card:hover {
+  background: rgba(255,255,255,0.06);
+  border-color: rgba(184,134,42,0.2);
+}
+
+.art-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: rgba(184,134,42,0.18);
+  line-height: 1;
+  text-align: right;
+}
+
+.art-kw {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: var(--amber);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.art-kw::before {
+  content: '';
+  width: 20px; height: 1px;
+  background: var(--amber);
+}
+
+.art-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--cream);
+  line-height: 1.3;
+  margin-bottom: 10px;
+}
+
+.art-desc {
+  font-size: 14px;
+  color: rgba(242,236,224,0.4);
+  line-height: 1.7;
+}
+
+/* ─── DATA STRIP ─── */
+.data-strip {
+  background: var(--canopy);
+  padding: 0 80px;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+}
+
+.data-col {
+  padding: 60px 0;
+  border-right: 1px solid rgba(255,255,255,0.06);
+  padding-right: 40px;
+  padding-left: 40px;
+  text-align: center;
+}
+.data-col:first-child { padding-left: 0; }
+.data-col:last-child  { border-right: none; padding-right: 0; }
+
+.data-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 600;
+  color: var(--amber);
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.data-l {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(106,170,128,0.7);
+  line-height: 1.4;
+}
+
+.data-src {
+  font-family: 'EB Garamond', serif;
+  font-size: 11px;
+  font-style: italic;
+  color: rgba(242,236,224,0.2);
+  margin-top: 6px;
+}
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  padding: 80px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  gap: 60px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.footer-brand .logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 32px;
+  font-weight: 600;
+  color: var(--cream);
+  margin-bottom: 10px;
+}
+.footer-brand .logo span { color: var(--amber); font-style: italic; }
+
+.footer-brand .tagline {
+  font-size: 15px;
+  font-style: italic;
+  color: rgba(242,236,224,0.35);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.footer-brand .sources {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(106,170,128,0.4);
+}
+
+.footer-col h4 {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(242,236,224,0.4);
+  margin-bottom: 20px;
+}
+
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+
+.footer-col ul li a {
+  font-family: 'EB Garamond', serif;
+  font-size: 16px;
+  color: rgba(242,236,224,0.55);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-col ul li a:hover { color: var(--amber); }
+
+.footer-bottom {
+  background: var(--ink);
+  padding: 24px 80px;
+  border-top: 1px solid rgba(255,255,255,0.04);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.footer-bottom p {
+  font-family: 'Josefin Sans', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.15);
+}
+
+/* ─── SCROLL ANIMATIONS ─── */
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--forest); }
+::-webkit-scrollbar-thumb { background: var(--fern); }
+::-webkit-scrollbar-thumb:hover { background: var(--amber); }
+
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ══ NAV ══ -->
+<nav>
+  <div class="nav-logo">Nusantara <span>Beauty</span></div>
+  <ul class="nav-links">
+    <li><a href="#">Beranda</a></li>
+    <li><a href="#">Jelajah Nusantara</a></li>
+    <li><a href="#">Flora & Fauna</a></li>
+    <li><a href="#">Taman Nasional</a></li>
+    <li><a href="#">Konservasi</a></li>
+    <li><a href="#">Blog</a></li>
+  </ul>
+  <a href="#" class="nav-cta">Mulai Jelajah</a>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero">
+
+  <!-- Left: Text -->
+  <div class="hero-left">
+    <div class="hero-pattern"></div>
+    <div class="hero-eyebrow">Keajaiban Alam Indonesia</div>
+    <h1>
+      Nusa<span class="italic">ntara</span>
+      <span class="bold">Beauty</span>
+    </h1>
+    <p class="hero-sub">
+      Menjelajahi 17.000 pulau yang menyimpan 10% dari seluruh kekayaan hayati bumi — dari hutan hujan Sumatera hingga karang biru Papua.
+    </p>
+    <div class="hero-stats-row">
+      <div class="h-stat">
+        <div class="h-stat-n">17.000+</div>
+        <div class="h-stat-l">Pulau</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n">54</div>
+        <div class="h-stat-l">Taman Nasional</div>
+      </div>
+      <div class="h-stat">
+        <div class="h-stat-n">27.500</div>
+        <div class="h-stat-l">Spesies Flora</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right: Nature Illustration -->
+  <div class="hero-right">
+    <div class="nature-canvas">
+      <div class="sky-grad"></div>
+      <div class="sun"></div>
+
+      <!-- Stars -->
+      <div class="stars">
+        <div class="star" style="width:2px;height:2px;top:8%;left:15%;--dur:2.5s;--delay:0s;--op1:0.9;--op2:0.2"></div>
+        <div class="star" style="width:1px;height:1px;top:12%;left:40%;--dur:3.2s;--delay:0.5s;--op1:0.7;--op2:0.1"></div>
+        <div class="star" style="width:2px;height:2px;top:5%;left:65%;--dur:2.8s;--delay:1s;--op1:1;--op2:0.3"></div>
+        <div class="star" style="width:1px;height:1px;top:18%;left:78%;--dur:4s;--delay:0.2s;--op1:0.8;--op2:0.2"></div>
+        <div class="star" style="width:2px;height:2px;top:22%;left:30%;--dur:3.5s;--delay:1.5s;--op1:0.9;--op2:0.1"></div>
+        <div class="star" style="width:1px;height:1px;top:7%;left:88%;--dur:2.2s;--delay:0.8s;--op1:0.6;--op2:0.2"></div>
+        <div class="star" style="width:3px;height:3px;top:3%;left:52%;--dur:3s;--delay:0.3s;--op1:1;--op2:0.4"></div>
+        <div class="star" style="width:1px;height:1px;top:15%;left:5%;--dur:3.8s;--delay:0.9s;--op1:0.7;--op2:0.1"></div>
+        <div class="star" style="width:2px;height:2px;top:25%;left:90%;--dur:2.6s;--delay:0.4s;--op1:0.8;--op2:0.3"></div>
+        <div class="star" style="width:1px;height:1px;top:10%;left:22%;--dur:4.2s;--delay:1.2s;--op1:0.9;--op2:0.2"></div>
+      </div>
+
+      <!-- Mountains -->
+      <div class="mtn-1"></div>
+      <div class="mtn-2"></div>
+      <div class="mtn-3"></div>
+
+      <!-- Trees -->
+      <div class="trees">
+        <div class="tree"><div class="tree-crown" style="width:50px;height:80px"></div><div class="tree-trunk" style="width:8px;height:25px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:38px;height:65px"></div><div class="tree-trunk" style="width:6px;height:20px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:65px;height:100px"></div><div class="tree-trunk" style="width:10px;height:30px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:44px;height:72px"></div><div class="tree-trunk" style="width:7px;height:22px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:56px;height:88px"></div><div class="tree-trunk" style="width:9px;height:28px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:35px;height:58px"></div><div class="tree-trunk" style="width:6px;height:18px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:70px;height:110px"></div><div class="tree-trunk" style="width:11px;height:32px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:42px;height:68px"></div><div class="tree-trunk" style="width:7px;height:21px"></div></div>
+        <div class="tree"><div class="tree-crown" style="width:48px;height:78px"></div><div class="tree-trunk" style="width:8px;height:24px"></div></div>
+      </div>
+
+      <!-- Fireflies -->
+      <div class="firefly" style="top:55%;left:25%;--fdur:7s;--fdelay:0s;--fx:50px;--fy:-60px;--fx2:-30px;--fy2:40px"></div>
+      <div class="firefly" style="top:62%;left:60%;--fdur:5.5s;--fdelay:1.2s;--fx:-40px;--fy:-50px;--fx2:20px;--fy2:30px"></div>
+      <div class="firefly" style="top:70%;left:40%;--fdur:8s;--fdelay:2.4s;--fx:60px;--fy:-40px;--fx2:-50px;--fy2:50px"></div>
+      <div class="firefly" style="top:58%;left:75%;--fdur:6.2s;--fdelay:0.8s;--fx:-35px;--fy:-70px;--fx2:40px;--fy2:20px"></div>
+      <div class="firefly" style="top:75%;left:15%;--fdur:7.5s;--fdelay:3s;--fx:45px;--fy:-45px;--fx2:-25px;--fy2:60px"></div>
+      <div class="firefly" style="top:65%;left:85%;--fdur:6.8s;--fdelay:1.8s;--fx:-55px;--fy:-30px;--fx2:30px;--fy2:45px"></div>
+
+      <div class="hero-overlay-text">Hutan Hujan Tropis Nusantara</div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TICKER ══ -->
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-item">17.000+ Pulau</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">54 Taman Nasional</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">515 Spesies Mamalia</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">27.500 Spesies Flora</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">Garis Pantai 99.093 km</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">1.000+ Spesies Ikan Karang</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">Mega-Biodiversitas Dunia</span>
+    <span class="ticker-dot">✦</span>
+    <!-- Repeat for seamless loop -->
+    <span class="ticker-item">17.000+ Pulau</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">54 Taman Nasional</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">515 Spesies Mamalia</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">27.500 Spesies Flora</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">Garis Pantai 99.093 km</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">1.000+ Spesies Ikan Karang</span>
+    <span class="ticker-dot">✦</span>
+    <span class="ticker-item">Mega-Biodiversitas Dunia</span>
+    <span class="ticker-dot">✦</span>
+  </div>
+</div>
+
+<!-- ══ DATA STRIP ══ -->
+<div class="data-strip reveal">
+  <div class="data-col">
+    <div class="data-n">#1</div>
+    <div class="data-l">Keanekaragaman Palem Dunia</div>
+    <div class="data-src">FMIPA UNY</div>
+  </div>
+  <div class="data-col">
+    <div class="data-n">477</div>
+    <div class="data-l">Spesies Palem, 255 Endemik</div>
+    <div class="data-src">LIPI</div>
+  </div>
+  <div class="data-col">
+    <div class="data-n">19</div>
+    <div class="data-l">Tipe Ekosistem Alami</div>
+    <div class="data-src">Kementerian LHK</div>
+  </div>
+  <div class="data-col">
+    <div class="data-n">7</div>
+    <div class="data-l">Bioregion Nusantara</div>
+    <div class="data-src">KLHK 2024</div>
+  </div>
+  <div class="data-col">
+    <div class="data-n">36%</div>
+    <div class="data-l">Mamalia Adalah Endemik</div>
+    <div class="data-src">TN Baluran</div>
+  </div>
+  <div class="data-col">
+    <div class="data-n">10%</div>
+    <div class="data-l">Spesies Flora-Fauna Bumi</div>
+    <div class="data-src">WWF Indonesia</div>
+  </div>
+</div>
+
+<!-- ══ ABOUT ══ -->
+<div class="about-strip">
+  <div class="about-img">
+    <div class="img-overlay"></div>
+    <div class="botanical">
+      <!-- SVG botanical illustration -->
+      <svg viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cx="200" cy="200" rx="160" ry="160" stroke="white" stroke-width="0.5"/>
+        <ellipse cx="200" cy="200" rx="120" ry="120" stroke="white" stroke-width="0.5"/>
+        <!-- Leaf shapes -->
+        <path d="M200 40 C240 100 260 160 200 200 C140 160 160 100 200 40Z" stroke="white" stroke-width="1.5" fill="none"/>
+        <path d="M200 360 C160 300 140 240 200 200 C260 240 240 300 200 360Z" stroke="white" stroke-width="1.5" fill="none"/>
+        <path d="M40 200 C100 160 160 140 200 200 C160 260 100 240 40 200Z" stroke="white" stroke-width="1.5" fill="none"/>
+        <path d="M360 200 C300 240 240 260 200 200 C240 140 300 160 360 200Z" stroke="white" stroke-width="1.5" fill="none"/>
+        <!-- Diagonal leaves -->
+        <path d="M86 86 C140 120 160 160 200 200 C160 200 120 180 86 86Z" stroke="white" stroke-width="1" fill="none"/>
+        <path d="M314 86 C260 120 240 160 200 200 C240 200 280 180 314 86Z" stroke="white" stroke-width="1" fill="none"/>
+        <path d="M86 314 C140 280 160 240 200 200 C160 200 120 220 86 314Z" stroke="white" stroke-width="1" fill="none"/>
+        <path d="M314 314 C260 280 240 240 200 200 C240 200 280 220 314 314Z" stroke="white" stroke-width="1" fill="none"/>
+        <!-- Center circle -->
+        <circle cx="200" cy="200" r="12" stroke="white" stroke-width="1.5"/>
+        <!-- Vein lines -->
+        <line x1="200" y1="40" x2="200" y2="360" stroke="white" stroke-width="0.3" opacity="0.5"/>
+        <line x1="40" y1="200" x2="360" y2="200" stroke="white" stroke-width="0.3" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="about-img-num">01</div>
+    <div class="about-img-label">Flora Endemik Nusantara</div>
+  </div>
+
+  <div class="about-content">
+    <div class="section-eyebrow">Tentang Nusantara Beauty</div>
+    <h2 class="section-h2">Merayakan <em>Keajaiban</em><br>Alam Kepulauan</h2>
+    <p class="section-body">
+      Indonesia adalah salah satu negara <em>mega-biodiversitas</em> terbesar di dunia. Dari 17.000 pulau yang membentang di khatulistiwa, tersimpan 10% spesies flora dan fauna seluruh bumi — dari hutan hujan tropis Sumatera hingga terumbu karang Raja Ampat yang menjadi pusat segitiga karang dunia.
+    </p>
+    <p class="section-body" style="margin-top: -20px;">
+      Website ini hadir untuk mendokumentasikan, melestarikan, dan merayakan kekayaan alam Nusantara melalui konten editorial berkualitas tinggi yang berbasis riset ilmiah terpercaya.
+    </p>
+    <div class="fact-pills">
+      <span class="pill pill-green">19 Tipe Ekosistem</span>
+      <span class="pill pill-gold">54 Taman Nasional</span>
+      <span class="pill pill-green">74 Tipe Vegetasi</span>
+      <span class="pill pill-gold">7 Bioregion</span>
+      <span class="pill pill-green">Mega-Biodiversitas</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══ SITE STRUCTURE ══ -->
+<div class="structure-section">
+  <div class="structure-header reveal">
+    <div>
+      <div class="section-eyebrow">01 — Arsitektur Website</div>
+      <h2 class="section-h2">Struktur & <em>Navigasi</em><br>8 Halaman Utama</h2>
+    </div>
+    <div class="structure-meta">
+      <span class="meta-badge">SEO-Optimized Architecture</span>
+      <span class="meta-badge">Topic Cluster Strategy</span>
+    </div>
+  </div>
+
+  <div class="pages-grid">
+
+    <div class="page-card reveal reveal-delay-1">
+      <div class="page-n">01</div>
+      <span class="page-icon">🏠</span>
+      <div class="page-name">Beranda</div>
+      <div class="page-desc">Landing page hero dengan visual kuat, statistik alam Indonesia, dan preview konten unggulan terbaru.</div>
+      <ul class="page-subs">
+        <li>Hero slider panorama alam</li>
+        <li>Widget "Fakta Hari Ini"</li>
+        <li>Preview artikel terbaru</li>
+        <li>CTA Newsletter komunitas</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-2">
+      <div class="page-n">02</div>
+      <span class="page-icon">🗺️</span>
+      <div class="page-name">Jelajah Nusantara</div>
+      <div class="page-desc">Peta interaktif 7 bioregion Indonesia sebagai navigasi konten utama berbasis wilayah geografis.</div>
+      <ul class="page-subs">
+        <li>Sumatera — Hutan & Orangutan</li>
+        <li>Kalimantan — Hutan Dipterocarp</li>
+        <li>Papua — Raja Ampat</li>
+        <li>Sulawesi, Jawa-Bali, Maluku</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-3">
+      <div class="page-n">03</div>
+      <span class="page-icon">🦜</span>
+      <div class="page-name">Flora & Fauna</div>
+      <div class="page-desc">Ensiklopedia digital spesies endemik & langka Indonesia, dilengkapi foto dan status konservasi IUCN.</div>
+      <ul class="page-subs">
+        <li>Mamalia Endemik</li>
+        <li>Burung Cendrawasih & Jalak</li>
+        <li>Tumbuhan Unik Rafflesia</li>
+        <li>Biota Laut & Terumbu</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-4">
+      <div class="page-n">04</div>
+      <span class="page-icon">🏔️</span>
+      <div class="page-name">Taman Nasional</div>
+      <div class="page-desc">Panduan lengkap 54 Taman Nasional Indonesia: lokasi, ekosistem, cara berkunjung, dan tips ekowisata.</div>
+      <ul class="page-subs">
+        <li>TN Lorentz — Terluas Asia Tenggara</li>
+        <li>TN Komodo — UNESCO</li>
+        <li>TN Ujung Kulon — Badak Jawa</li>
+        <li>Bunaken & Raja Ampat</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-1">
+      <div class="page-n">05</div>
+      <span class="page-icon">🌿</span>
+      <div class="page-name">Konservasi</div>
+      <div class="page-desc">Isu lingkungan, upaya pelestarian, dan berita konservasi alam Nusantara terkini dari KLHK & NGO.</div>
+      <ul class="page-subs">
+        <li>Ancaman deforestasi</li>
+        <li>Program pemerintah</li>
+        <li>Citizen Science</li>
+        <li>Spesies terancam punah</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-2">
+      <div class="page-n">06</div>
+      <span class="page-icon">🤿</span>
+      <div class="page-name">Ekowisata</div>
+      <div class="page-desc">Panduan wisata alam berkelanjutan, rekomendasi destinasi, tips berkunjung, dan etika lingkungan.</div>
+      <ul class="page-subs">
+        <li>Diving & Snorkeling terbaik</li>
+        <li>Trekking gunung & hutan</li>
+        <li>Birdwatching spots</li>
+        <li>Wisata bertanggung jawab</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-3">
+      <div class="page-n">07</div>
+      <span class="page-icon">✍️</span>
+      <div class="page-name">Blog & Artikel</div>
+      <div class="page-desc">Konten editorial berkualitas tinggi: ulasan, riset, feature story, dan opini dari pakar lingkungan Indonesia.</div>
+      <ul class="page-subs">
+        <li>Kategori Flora / Fauna</li>
+        <li>Kategori Wisata / Konservasi</li>
+        <li>Search & filter artikel</li>
+        <li>Related posts internal</li>
+      </ul>
+    </div>
+
+    <div class="page-card reveal reveal-delay-4">
+      <div class="page-n">08</div>
+      <span class="page-icon">🤝</span>
+      <div class="page-name">Komunitas</div>
+      <div class="page-desc">Misi website, tim editorial, form kontribusi, newsletter mingguan, dan jejaring komunitas peduli alam.</div>
+      <ul class="page-subs">
+        <li>About Us & Misi</li>
+        <li>Kirim Foto / Artikel</li>
+        <li>Newsletter mingguan</li>
+        <li>Kontak & Kolaborasi</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ WORDPRESS THEMES ══ -->
+<div class="themes-section">
+  <div class="themes-header reveal">
+    <div>
+      <div class="section-eyebrow">02 — Rekomendasi Platform</div>
+      <h2 class="section-h2">Tema WordPress <em>Terbaik</em><br>untuk Nusantara Beauty</h2>
+    </div>
+    <div>
+      <p style="font-size:16px;color:#6a7a6f;max-width:360px;line-height:1.7;font-style:italic;">
+        Dipilih berdasarkan kecepatan, SEO-friendliness, dukungan visual kuat, dan kemampuan konten geo-berbasis.
+      </p>
+    </div>
+  </div>
+
+  <div class="themes-grid reveal">
+
+    <div class="theme-card featured">
+      <div class="feat-crown">⭐ Pilihan Utama</div>
+      <div class="theme-rank">01</div>
+      <div class="theme-name">Astra Pro</div>
+      <div class="theme-price">$59 / tahun · AstraWP</div>
+      <div class="theme-desc">Tema paling populer WordPress (2M+ pengguna). Ultra ringan &lt;50kb, kompatibel Elementor, starter template nature & travel tersedia.</div>
+      <div class="theme-tags">
+        <span class="t-tag t-g">Ultra Ringan</span>
+        <span class="t-tag t-a">SEO Ready</span>
+        <span class="t-tag t-w">Elementor</span>
+      </div>
+    </div>
+
+    <div class="theme-card reveal-delay-1">
+      <div class="theme-rank">02</div>
+      <div class="theme-name">Kadence WP</div>
+      <div class="theme-price">$79 / tahun · KadenceWP</div>
+      <div class="theme-desc">Core Web Vitals sempurna, berbasis blok Gutenberg. Ideal untuk galeri foto besar & layout editorial alam.</div>
+      <div class="theme-tags">
+        <span class="t-tag t-g">Core Vitals A+</span>
+        <span class="t-tag t-a">Gutenberg</span>
+        <span class="t-tag t-w">FSE</span>
+      </div>
+    </div>
+
+    <div class="theme-card reveal-delay-2">
+      <div class="theme-rank">03</div>
+      <div class="theme-name">Divi</div>
+      <div class="theme-price">$89 / tahun · ElegantThemes</div>
+      <div class="theme-desc">Visual builder terlengkap, 200+ layout premium. Ideal untuk halaman peta wilayah yang butuh customisasi mendalam.</div>
+      <div class="theme-tags">
+        <span class="t-tag t-g">Visual Builder</span>
+        <span class="t-tag t-a">200+ Templates</span>
+        <span class="t-tag t-w">Animasi</span>
+      </div>
+    </div>
+
+    <div class="theme-card reveal-delay-3">
+      <div class="theme-rank">04</div>
+      <div class="theme-name">GeneratePress</div>
+      <div class="theme-price">$59 / tahun · GP.com</div>
+      <div class="theme-desc">PageSpeed 100/100, markup HTML bersih sempurna. Pilihan terbaik untuk SEO teknis & kecepatan ekstrem.</div>
+      <div class="theme-tags">
+        <span class="t-tag t-g">PageSpeed 100</span>
+        <span class="t-tag t-a">Dev Friendly</span>
+        <span class="t-tag t-w">Accessibility</span>
+      </div>
+    </div>
+
+    <div class="theme-card reveal-delay-4">
+      <div class="theme-rank">05</div>
+      <div class="theme-name">OceanWP</div>
+      <div class="theme-price">Gratis + $54/thn Pro</div>
+      <div class="theme-desc">Ekstensi WooCommerce terbaik. Cocok jika ingin toko merchandise atau e-book konservasi. 200+ sites gratis.</div>
+      <div class="theme-tags">
+        <span class="t-tag t-g">Freemium</span>
+        <span class="t-tag t-a">WooCommerce</span>
+        <span class="t-tag t-w">200+ Sites</span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ CONTENT IDEAS ══ -->
+<div class="content-section">
+  <div class="content-header reveal">
+    <div>
+      <div class="section-eyebrow">03 — Strategi Konten</div>
+      <h2 class="section-h2">10 Ide Konten &<br><em>Kata Kunci</em> Artikel</h2>
+    </div>
+    <div class="content-lead">
+      Setiap ide konten dirancang untuk menjawab <em>search intent</em> pengguna sekaligus membangun otoritas domain di niche alam & ekowisata Indonesia — berbasis data riset keyword terpercaya.
+    </div>
+  </div>
+
+  <div class="articles-layout reveal">
+
+    <div class="art-card">
+      <div class="art-num">01</div>
+      <div>
+        <div class="art-kw">taman nasional terindah indonesia · wisata alam nusantara</div>
+        <div class="art-title">10 Taman Nasional Paling Memukau di Indonesia yang Wajib Dikunjungi</div>
+        <div class="art-desc">Dari TN Lorentz seluas 2,4 juta hektare hingga Komodo dan Bunaken. Termasuk waktu terbaik berkunjung dan info tiket.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">02</div>
+      <div>
+        <div class="art-kw">hewan endemik indonesia · satwa langka nusantara</div>
+        <div class="art-title">15 Satwa Endemik Indonesia yang Hanya Ada di Nusantara</div>
+        <div class="art-desc">Dari Komodo, Orangutan, Anoa Sulawesi hingga Macan Tutul Jawa. Status IUCN, habitat, dan upaya konservasi terkini.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">03</div>
+      <div>
+        <div class="art-kw">terumbu karang indonesia · diving raja ampat</div>
+        <div class="art-title">Raja Ampat: Surga Bawah Laut dengan 1.500 Spesies Ikan & 600 Jenis Karang</div>
+        <div class="art-desc">Ekosistem laut Papua Barat sebagai pusat segitiga terumbu karang dunia. Panduan diving dan etika wisata laut.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">04</div>
+      <div>
+        <div class="art-kw">rafflesia arnoldii · bunga terbesar di dunia</div>
+        <div class="art-title">Rafflesia Arnoldii: Misteri Bunga Terbesar Dunia di Hutan Sumatera</div>
+        <div class="art-desc">Fakta ilmiah parasit raksasa tanpa daun dan akar ini, habitat, siklus mekar, dan statusnya sebagai spesies terancam.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">05</div>
+      <div>
+        <div class="art-kw">hutan hujan tropis indonesia · deforestasi kalimantan</div>
+        <div class="art-title">Hutan Hujan Tropis Indonesia: Jantung Dunia yang Terancam Mati</div>
+        <div class="art-desc">Data terkini kondisi hutan tropis, ancaman konversi lahan sawit, dan inisiatif moratorium hutan dari LIPI & WWF.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">06</div>
+      <div>
+        <div class="art-kw">burung cendrawasih papua · birdwatching indonesia</div>
+        <div class="art-title">Cendrawasih: Burung Surga Papua yang Menari dengan Warna Pelangi</div>
+        <div class="art-desc">Panduan birding di Papua & Maluku untuk 42 spesies Cendrawasih. Lokasi terbaik dan etika birdwatching bertanggung jawab.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">07</div>
+      <div>
+        <div class="art-kw">ekowisata indonesia · wisata berkelanjutan nusantara</div>
+        <div class="art-title">Panduan Ekowisata Bertanggung Jawab: Menikmati Alam Tanpa Merusaknya</div>
+        <div class="art-desc">Prinsip ecotourism, destinasi bersertifikat, tips memilih operator wisata alam, dan dampak positif bagi komunitas lokal.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">08</div>
+      <div>
+        <div class="art-kw">mangrove indonesia · ekosistem pesisir nusantara</div>
+        <div class="art-title">Hutan Mangrove: Penjaga Pantai Nusantara yang Sering Terlupakan</div>
+        <div class="art-desc">Indonesia miliki mangrove terluas dunia. Fungsi ekologis, kerentanannya, dan proyek restorasi aktif di seluruh kepulauan.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">09</div>
+      <div>
+        <div class="art-kw">gunung berapi indonesia · pendakian gunung nusantara</div>
+        <div class="art-title">Ring of Fire: Menjelajahi 127 Gunung Berapi Aktif Indonesia</div>
+        <div class="art-desc">Dari Merapi yang agung hingga Kelimutu dengan tiga danau warna berbeda. Panduan pendakian dan ekosistem vulkanik.</div>
+      </div>
+    </div>
+
+    <div class="art-card">
+      <div class="art-num">10</div>
+      <div>
+        <div class="art-kw">garis wallace · biogeografi indonesia</div>
+        <div class="art-title">Garis Wallace: Batas Tak Kasat Mata yang Memisahkan Dua Dunia Alam di Indonesia</div>
+        <div class="art-desc">Mengapa fauna Kalimantan mirip Asia tapi Sulawesi berbeda drastis? Sains populer biogeografi yang mengubah pemahaman evolusi dunia.</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ══ FOOTER ══ -->
+<footer>
+  <div class="footer-brand">
+    <div class="logo">Nusantara <span>Beauty</span></div>
+    <div class="tagline">Menjaga & Merayakan Keajaiban Alam Kepulauan Indonesia</div>
+    <div class="sources">Sumber: Kementerian LHK · GBIF · LIPI · WWF · UGM</div>
+  </div>
+
+  <div class="footer-col">
+    <h4>Jelajah</h4>
+    <ul>
+      <li><a href="#">Sumatera</a></li>
+      <li><a href="#">Kalimantan</a></li>
+      <li><a href="#">Papua</a></li>
+      <li><a href="#">Sulawesi</a></li>
+      <li><a href="#">Jawa & Bali</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Konten</h4>
+    <ul>
+      <li><a href="#">Flora & Fauna</a></li>
+      <li><a href="#">Taman Nasional</a></li>
+      <li><a href="#">Konservasi</a></li>
+      <li><a href="#">Ekowisata</a></li>
+      <li><a href="#">Blog</a></li>
+    </ul>
+  </div>
+
+  <div class="footer-col">
+    <h4>Komunitas</h4>
+    <ul>
+      <li><a href="#">Tentang Kami</a></li>
+      <li><a href="#">Kirim Artikel</a></li>
+      <li><a href="#">Newsletter</a></li>
+      <li><a href="#">Kolaborasi</a></li>
+      <li><a href="#">Kontak</a></li>
+    </ul>
+  </div>
+</footer>
+
+<div class="footer-bottom">
+  <p>© 2026 Nusantara Beauty · All Rights Reserved</p>
+  <p>Didedikasikan untuk kelestarian alam Indonesia</p>
+</div>
+
+<script>
+// ── Custom Cursor ──
+const cursor = document.getElementById('cursor');
+const ring   = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 5 + 'px';
+  cursor.style.top  = my - 5 + 'px';
+});
+
+function animateRing() {
+  rx += (mx - rx - 18) * 0.12;
+  ry += (my - ry - 18) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top  = ry + 'px';
+  requestAnimationFrame(animateRing);
+}
+animateRing();
+
+document.querySelectorAll('a, button, .page-card, .art-card, .theme-card').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2)';
+    ring.style.transform   = 'scale(1.5)';
+    ring.style.opacity     = '1';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform   = 'scale(1)';
+    ring.style.opacity     = '0.6';
+  });
+});
+
+// ── Scroll Reveal ──
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('visible');
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── Nav scroll effect ──
+window.addEventListener('scroll', () => {
+  const nav = document.querySelector('nav');
+  if (window.scrollY > 80) {
+    nav.style.background = 'rgba(10,26,15,0.97)';
+    nav.style.backdropFilter = 'blur(12px)';
+    nav.style.borderBottom = '1px solid rgba(106,170,128,0.1)';
+  } else {
+    nav.style.background = 'linear-gradient(180deg, rgba(10,26,15,0.95) 0%, transparent 100%)';
+    nav.style.backdropFilter = 'blur(2px)';
+    nav.style.borderBottom = 'none';
+  }
+});
+
+// ── Auto-reveal on load for items already in view ──
+setTimeout(() => {
+  document.querySelectorAll('.reveal').forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight) el.classList.add('visible');
+  });
+}, 100);
+</script>
+
+</body>
+</html>
